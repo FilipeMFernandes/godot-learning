@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://ba2kbbpil53sw"]
+
+[ext_resource type="Texture2D" uid="uid://br2ln0rewxv7j" path="res://assets/tilemap_packed.png" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://d2b8brceheup5" path="res://scripts/player.gd" id="1_g2els"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g2els"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(64, 128, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8cj0n"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g2els")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3vyb7"]
+size = Vector2(12, 13)
+
+[node name="Player" type="CharacterBody2D" unique_id=546408287]
+z_index = 2
+motion_mode = 1
+script = ExtResource("1_g2els")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=969327728]
+sprite_frames = SubResource("SpriteFrames_8cj0n")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=569671525]
+position = Vector2(0, 1.5)
+shape = SubResource("RectangleShape2D_3vyb7")
+
+[node name="Weapon" type="Node2D" parent="." unique_id=1473548839]
+position = Vector2(0, 4)
+
+[node name="Sprite2D" type="Sprite2D" parent="Weapon" unique_id=976383264]
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("1_3vyb7")
+offset = Vector2(0, -4)
+region_enabled = true
+region_rect = Rect2(132, 128, 8, 16)
