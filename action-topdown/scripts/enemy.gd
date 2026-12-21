@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-const SPEED = 20.0
+const SPEED = 30.0
 const STOP_DISTANCE = 15.0
 
 @export var max_health: float = 2.0
@@ -12,7 +12,6 @@ var player: CharacterBody2D
 func take_damage(amount: float) -> void:
 	current_health -= amount
 	health_bar.value = current_health
-
 
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player")
@@ -32,7 +31,3 @@ func _physics_process(_delta: float) -> void:
 			velocity = Vector2.ZERO
 	
 	move_and_slide()
-	
-func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("attack"):
-		take_damage(1)

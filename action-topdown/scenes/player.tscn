@@ -21,6 +21,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3vyb7"]
 size = Vector2(12, 13)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
+size = Vector2(12, 20)
+
 [node name="Player" type="CharacterBody2D" unique_id=546408287]
 z_index = 2
 motion_mode = 1
@@ -43,3 +46,20 @@ texture = ExtResource("1_3vyb7")
 offset = Vector2(0, -4)
 region_enabled = true
 region_rect = Rect2(132, 128, 8, 16)
+
+[node name="AttackArea" type="Area2D" parent="Weapon" unique_id=726941567]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Weapon/AttackArea" unique_id=1795716139]
+shape = SubResource("RectangleShape2D_g2els")
+
+[node name="ColorRect" type="ColorRect" parent="Weapon/AttackArea" unique_id=1099502748]
+visible = false
+offset_left = -6.0
+offset_top = -10.0
+offset_right = 6.0
+offset_bottom = 10.0
+
+[node name="AttackTimer" type="Timer" parent="Weapon" unique_id=808163408]
+wait_time = 0.2
+
+[connection signal="timeout" from="Weapon/AttackTimer" to="." method="_on_attack_timer_timeout"]
