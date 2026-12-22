@@ -26,6 +26,7 @@ size = Vector2(12, 20)
 
 [node name="Player" type="CharacterBody2D" unique_id=546408287]
 z_index = 2
+collision_mask = 6
 motion_mode = 1
 script = ExtResource("1_g2els")
 

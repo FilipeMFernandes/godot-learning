@@ -171,7 +171,8 @@ texture = ExtResource("2_yqjtg")
 11:10/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_3vyb7"]
-physics_layer_0/collision_layer = 1
+physics_layer_0/collision_layer = 4
+physics_layer_0/collision_mask = 3
 sources/0 = SubResource("TileSetAtlasSource_g2els")
 
 [node name="Game" type="Node2D" unique_id=1809286539]
