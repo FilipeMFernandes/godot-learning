@@ -5,11 +5,11 @@ enum State { CHASE, WINDUP, LEAP, RECOVERY }
 const SPEED = 30.0
 const STOP_DISTANCE = 15.0
 
-const ATTACK_RANGE = 50.0
-const WINDUP_TIME = 0.7
-const LEAP_SPEED = 350.0
-const LEAP_DURATION = 0.15
-const RECOVERY_TIME = 0.4
+const ATTACK_RANGE = 30.0
+const WINDUP_TIME = 1
+const LEAP_SPEED = 500.0
+const LEAP_DURATION = 0.1
+const RECOVERY_TIME = 0.5
 
 @export var max_health: float = 2.0
 var current_health: float
@@ -39,7 +39,7 @@ func _ready() -> void:
 
 	leap_collision_query = PhysicsShapeQueryParameters2D.new()
 	leap_collision_query.shape = enemy_collision.shape
-	leap_collision_query.collision_mask = 2
+	leap_collision_query.collision_mask = 1
 	leap_collision_query.collide_with_bodies = true
 
 
@@ -109,6 +109,11 @@ func prepare_attack(delta: float) -> void:
 		current_state = State.LEAP
 		state_timer = LEAP_DURATION
 		set_collision_mask_value(1, false)
+		set_collision_mask_value(2, false)
+		# Retira o inimigo da Layer 2
+		set_collision_layer_value(2, false)
+		# Coloca o inimigo na Layer 4
+		set_collision_layer_value(4, true)
 
 
 func leap_attack(delta: float) -> void:
@@ -132,7 +137,9 @@ func leap_attack(delta: float) -> void:
 
 	if state_timer <= 0:
 		set_collision_mask_value(1, true)
-
+		set_collision_mask_value(2, true)
+		set_collision_layer_value(4, false)
+		set_collision_layer_value(2, true)
 		current_state = State.RECOVERY
 		state_timer = RECOVERY_TIME
 		velocity = Vector2.ZERO
