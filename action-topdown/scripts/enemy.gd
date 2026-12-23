@@ -5,7 +5,7 @@ enum State { CHASE, WINDUP, LEAP, RECOVERY }
 const SPEED = 30.0
 const STOP_DISTANCE = 15.0
 
-const ATTACK_RANGE = 30.0
+const ATTACK_RANGE = 35.0
 const WINDUP_TIME = 1
 const LEAP_SPEED = 500.0
 const LEAP_DURATION = 0.1
@@ -22,6 +22,8 @@ var state_timer: float = 0.0
 var attack_direction: Vector2
 var has_hit_player: bool = false
 
+@onready var windup_bar: ProgressBar = $WindupBar
+
 @onready var health_bar: ProgressBar = $HealthBar
 @onready var enemy_collision: CollisionShape2D = $CollisionShape2D
 
@@ -30,11 +32,14 @@ var physics_space: PhysicsDirectSpaceState2D
 
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player")
-
+	
 	current_health = max_health
 	health_bar.max_value = current_health
 	health_bar.value = current_health
 
+	windup_bar.max_value = WINDUP_TIME
+	windup_bar.value = state_timer
+	
 	physics_space = get_world_2d().direct_space_state
 
 	leap_collision_query = PhysicsShapeQueryParameters2D.new()
@@ -76,6 +81,7 @@ func chase_player() -> void:
 	var distance = global_position.distance_to(player.global_position)
 
 	if distance <= ATTACK_RANGE:
+		windup_bar.visible = true
 		current_state = State.WINDUP
 		state_timer = WINDUP_TIME
 		velocity = Vector2.ZERO
@@ -102,10 +108,12 @@ func prepare_attack(delta: float) -> void:
 	move_and_slide()
 
 	state_timer -= delta
-
+	windup_bar.value = windup_bar.max_value - state_timer
+	
 	if state_timer <= 0:
 		attack_direction = global_position.direction_to(player.global_position)
 		has_hit_player = false
+		windup_bar.visible = false
 		current_state = State.LEAP
 		state_timer = LEAP_DURATION
 		set_collision_mask_value(1, false)

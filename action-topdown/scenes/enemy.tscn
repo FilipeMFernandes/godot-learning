@@ -7,11 +7,17 @@
 radius = 12.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4ra3w"]
-bg_color = Color(inf, inf, inf, 1)
+bg_color = Color(0.078431375, 0.078431375, 0.078431375, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_md0e3"]
 bg_color = Color(0.78431374, 0, 0, 1)
 border_color = Color(0.8, 0.8, 0.8, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5uy6h"]
+bg_color = Color(0.078431375, 0.078431375, 0.078431375, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c4w8v"]
+bg_color = Color(0.8627451, 0.8627451, 0.8627451, 1)
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1404766497]
 scale = Vector2(0.5, 0.5)
@@ -36,4 +42,15 @@ offset_bottom = -10.0
 theme_override_styles/background = SubResource("StyleBoxFlat_4ra3w")
 theme_override_styles/fill = SubResource("StyleBoxFlat_md0e3")
 value = 100.0
+show_percentage = false
+
+[node name="WindupBar" type="ProgressBar" parent="." unique_id=1415371562]
+visible = false
+offset_left = -10.0
+offset_top = -18.0
+offset_right = 10.0
+offset_bottom = -14.0
+theme_override_styles/background = SubResource("StyleBoxFlat_5uy6h")
+theme_override_styles/fill = SubResource("StyleBoxFlat_c4w8v")
+max_value = 1.0
 show_percentage = false
