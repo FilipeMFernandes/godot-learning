@@ -2,14 +2,14 @@ extends CharacterBody2D
 
 enum State { CHASE, WINDUP, LEAP, RECOVERY }
 
-const SPEED = 30.0
+const SPEED = 50.0
 const STOP_DISTANCE = 15.0
 
-const ATTACK_RANGE = 35.0
-const WINDUP_TIME = 1
+const ATTACK_RANGE = 40.0
+const WINDUP_TIME = 0.6
 const LEAP_SPEED = 500.0
-const LEAP_DURATION = 0.1
-const RECOVERY_TIME = 0.5
+const LEAP_DURATION = 0.12
+const RECOVERY_TIME = 1
 
 @export var max_health: float = 2.0
 var current_health: float
@@ -102,7 +102,7 @@ func prepare_attack(delta: float) -> void:
 	
 	if distance > STOP_DISTANCE:
 		var direction = global_position.direction_to(player.global_position)
-		velocity = direction * SPEED / 2
+		velocity = direction * SPEED / 3
 	else:
 		velocity = Vector2.ZERO
 	move_and_slide()
@@ -138,7 +138,7 @@ func leap_attack(delta: float) -> void:
 		var player_hit = body_hit.collider
 
 		if player_hit == player and !has_hit_player:
-			print("player hit")
+			player.take_damage(1)
 			has_hit_player = true
 
 	state_timer -= delta
